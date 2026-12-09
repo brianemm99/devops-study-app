@@ -1,0 +1,20 @@
+[project]
+name = "study-tracker-backend"
+version = "0.0.0"
+description = "Backend API for tracking study time for DevOps certifications"
+readme = "README.md"
+authors = [
+  { name = "brianemm99", email = "222250159+brianemm99@users.noreply.github.com" },
+]
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.165.2", "httpx>=0.29.0", "uvicorn>=0.56.0"]
+
+[project.scripts]
+study-tracker-api = "backend.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backend"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
