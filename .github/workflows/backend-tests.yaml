@@ -75,7 +75,7 @@ jobs:
           path: code-coverage-results.md
 
       - name: Build Docker Image
-        run: docker build -t :latest .
+        run: docker build -t backend-app:latest .
 
       - name: Scan for Vulnerabilites with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
