@@ -7,15 +7,7 @@ authors = [
   { name = "brianemm99", email = "222250159+brianemm99@users.noreply.github.com" },
 ]
 requires-python = ">=3.13"
-dependencies = [
-  "fastapi>=0.165.2",
-  "httpx>=0.29.0",
-  "pytest>=9.2.0",
-  "pytest-asyncio>=1.5.0",
-  "pytest-cov>=7.1.0",
-  "ruff==0.11.7",
-  "uvicorn>=0.56.0",
-]
+dependencies = ["fastapi>=0.165.2", "httpx>=0.29.0", "uvicorn>=0.56.0"]
 
 [project.scripts]
 study-tracker-api = "backend.main:main"
@@ -29,3 +21,11 @@ packages = ["src/backend"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2.0",
+  "pytest-asyncio>=1.5.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.11.7",
+]
