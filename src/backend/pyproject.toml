@@ -7,7 +7,12 @@ authors = [
   { name = "brianemm99", email = "222250159+brianemm99@users.noreply.github.com" },
 ]
 requires-python = ">=3.13"
-dependencies = ["fastapi>=0.165.2", "httpx>=0.29.0", "uvicorn>=0.56.0"]
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "ruff==0.11.7",
+    "uvicorn>=0.56.0",
+]
 
 [project.scripts]
 study-tracker-api = "backend.main:main"
