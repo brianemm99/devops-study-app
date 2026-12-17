@@ -73,3 +73,15 @@ jobs:
           header: test-coverage
           recreate: true
           path: code-coverage-results.md
+
+      - name: Build Docker Image
+        run: docker build -t frontend-app:latest .
+      - name: Scan for Vulnerabilites with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "frontend-app:latest"
+          format: table
+          exit-code: "0" # exit-code 1 found vulnerabilites failed action
+          ignore-unfixed: true
+          vuln-type: "os,library"
+          severity: "CRITICAL,HIGH"
